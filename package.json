@@ -65,7 +65,7 @@
     "groq-sdk": "^1.6.0",
     "gsap": "^3.15.1",
     "har-validator": "5.1.5",
-    "html-react-parser": "^6.1.14",
+    "html-react-parser": "^6.1.15",
     "inflight": "1.0.6",
     "input-otp": "1.5.0",
     "intl-messageformat-parser": "6.4.4",
@@ -77,7 +77,7 @@
     "next": "16.5.3",
     "next-themes": "0.4.6",
     "playwright": "^1.66.1",
-    "radix-ui": "^1.10.0",
+    "radix-ui": "^1.10.1",
     "raven": "2.6.4",
     "react": "19.3.1",
     "react-day-picker": "10.0.3",
@@ -128,5 +128,5 @@
     "typescript": "^6.0.3",
     "wait-on": "^9.5.1"
   },
-  "packageManager": "pnpm@12.4.2"
+  "packageManager": "pnpm@12.31.0"
 }
