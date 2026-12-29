@@ -17,6 +17,9 @@ const eslintConfig = defineConfig([
     files: ["cypress/**/*.ts"],
     rules: {
       "@typescript-eslint/no-namespace": ["error", { allowDeclarations: true }],
+      'import/no-unresolved': 'error',
+      'jsx-a11y/alt-text': 'error',
+      'react/jsx-key': 'error',
     },
   },
   // Override default ignores of eslint-config-next.
