@@ -6,11 +6,17 @@ import { MessageCircle, X, Send } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useChatbot } from '@/hooks/useChatbot';
 import { Language } from '@/types/chatbotType';
-import { MARKDOWN_LINK_RE, PLACEHOLDER, WELCOME_MESSAGES } from '@/utils/chatbotMessage';
+import {
+    MARKDOWN_LINK_RE,
+    PLACEHOLDER,
+    WELCOME_MESSAGES,
+} from '@/utils/chatbotMessage';
+import { ASSISTANTS, AssistantId } from '@/constants/chatbotVersions';
 
 export default function Chatbot() {
     const [isOpen, setIsOpen] = useState(false);
     const [language, setLanguage] = useState<Language>('fr');
+    const [assistantId, setAssistantId] = useState<AssistantId>('assistant1');
     const { messages, sendMessage, isLoading, resetConversation } = useChatbot(
         [{ role: 'assistant', content: WELCOME_MESSAGES.fr }]
     );
@@ -28,13 +34,23 @@ export default function Chatbot() {
     const handleLanguageChange = (lang: Language) => {
         if (lang === language) return;
         setLanguage(lang);
-        resetConversation([{ role: 'assistant', content: WELCOME_MESSAGES[lang] }]);
+        resetConversation([
+            { role: 'assistant', content: WELCOME_MESSAGES[lang] },
+        ]);
+    };
+
+    const handleAssistantChange = (id: AssistantId) => {
+        if (id === assistantId) return;
+        setAssistantId(id);
+        resetConversation([
+            { role: 'assistant', content: WELCOME_MESSAGES[language] },
+        ]);
     };
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         if (!input.trim()) return;
-        sendMessage(input, language);
+        sendMessage(input, language, assistantId);
         setInput('');
     };
 
@@ -43,7 +59,10 @@ export default function Chatbot() {
         let lastIndex = 0;
         let match: RegExpExecArray | null;
         let key = 0;
-        const linkRegex = new RegExp(MARKDOWN_LINK_RE.source, MARKDOWN_LINK_RE.flags);
+        const linkRegex = new RegExp(
+            MARKDOWN_LINK_RE.source,
+            MARKDOWN_LINK_RE.flags
+        );
 
         while ((match = linkRegex.exec(content)) !== null) {
             const [full, label, href] = match;
@@ -73,10 +92,14 @@ export default function Chatbot() {
             <button
                 data-testid="chatbot-toggle"
                 onClick={() => setIsOpen(!isOpen)}
-                aria-label={isOpen ? 'Fermer l\'assistant' : 'Ouvrir l\'assistant'}
+                aria-label={isOpen ? "Fermer l'assistant" : "Ouvrir l'assistant"}
                 className="fixed bottom-4 right-4 z-50 w-14 h-14 rounded-full bg-primary text-white shadow-lg hover:bg-primary/90 transition flex items-center justify-center cursor-pointer"
             >
-                {isOpen ? <X className="w-6 h-6" /> : <MessageCircle className="w-6 h-6" />}
+                {isOpen ? (
+                    <X className="w-6 h-6" />
+                ) : (
+                    <MessageCircle className="w-6 h-6" />
+                )}
             </button>
 
             <AnimatePresence>
@@ -88,7 +111,9 @@ export default function Chatbot() {
                         className="fixed bottom-20 right-4 left-4 sm:left-auto z-50 w-[calc(100%-2rem)] sm:w-96 max-h-[80vh] sm:max-h-125 bg-dark/95 backdrop-blur-xl rounded-2xl border border-white/20 shadow-2xl flex flex-col overflow-hidden font-poppins"
                     >
                         <div className="p-4 border-b border-white/10 flex items-center justify-between gap-2">
-                            <h3 className="font-semibold text-cyan-500">Assistant virtuel du Sénat de Madagascar</h3>
+                            <h3 className="font-semibold text-cyan-500">
+                                Assistant virtuel du Sénat de Madagascar
+                            </h3>
                             <div className="flex rounded-lg border border-white/20 overflow-hidden text-xs shrink-0">
                                 <button
                                     type="button"
@@ -114,11 +139,44 @@ export default function Chatbot() {
                                 </button>
                             </div>
                         </div>
+
+                        <div className="px-4 py-2 border-b border-white/10 flex items-center gap-2 text-xs">
+                            <span className="text-gray-400">Assistant :</span>
+                            <div className="flex rounded-lg border border-white/20 overflow-hidden">
+                                {(Object.keys(ASSISTANTS) as AssistantId[]).map(
+                                    id => (
+                                        <button
+                                            key={id}
+                                            type="button"
+                                            onClick={() =>
+                                                handleAssistantChange(id)
+                                            }
+                                            aria-pressed={assistantId === id}
+                                            className={`px-2 py-1 transition ${assistantId === id
+                                                ? 'bg-primary text-white'
+                                                : 'bg-white/5 text-gray-100 hover:bg-white/10'
+                                                }`}
+                                        >
+                                            {ASSISTANTS[id].label}
+                                        </button>
+                                    )
+                                )}
+                            </div>
+                        </div>
+
                         <div className="flex-1 overflow-y-auto p-4 space-y-3">
                             {messages.map((msg, i) => (
-                                <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                                <div
+                                    key={i}
+                                    className={`flex ${msg.role === 'user'
+                                        ? 'justify-end'
+                                        : 'justify-start'
+                                        }`}
+                                >
                                     <div
-                                        className={`max-w-[80%] p-3 rounded-xl ${msg.role === 'user' ? 'bg-primary text-white' : 'bg-white/10 text-gray-200'
+                                        className={`max-w-[80%] p-3 rounded-xl ${msg.role === 'user'
+                                            ? 'bg-primary text-white'
+                                            : 'bg-white/10 text-gray-200'
                                             }`}
                                     >
                                         {renderMessageContent(msg.content)}
@@ -138,11 +196,15 @@ export default function Chatbot() {
                             )}
                             <div ref={messagesEndRef} />
                         </div>
-                        <form onSubmit={handleSubmit} className="p-4 border-t border-white/10 flex items-center gap-2">
+
+                        <form
+                            onSubmit={handleSubmit}
+                            className="p-4 border-t border-white/10 flex items-center gap-2"
+                        >
                             <input
                                 type="text"
                                 value={input}
-                                onChange={(e) => setInput(e.target.value)}
+                                onChange={e => setInput(e.target.value)}
                                 placeholder={PLACEHOLDER[language]}
                                 className="flex-1 min-w-0 bg-white/5 border border-white/20 rounded-lg px-3 py-2 text-white placeholder-gray-400 focus:outline-none focus:border-primary"
                                 disabled={isLoading}

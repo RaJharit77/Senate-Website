@@ -5,3 +5,23 @@ allowBuilds:
   sharp: true
   unrs-resolver: true
 sideEffectsCache: false
+
+packages:
+  - '.'
+
+overrides:
+  glob: ^15.0.0
+  #eslint-plugin-react: npm:eslint-plugin-react-x@^5
+  #har-validator: npm:@har-sdk/validator@latest
+
+allowedDeprecatedVersions:
+  eslint: '9'
+  '@faker-js/faker': '5'
+  uuid: '3 || 8'
+  har-validator: '*'
+  request: '*'
+  raven: '*'
+  inflight: '*'
+  lodash.isequal: '*'
+  'intl-messageformat-parser': '*'
+  'whatwg-encoding': '*'
