@@ -1,7 +1,8 @@
 export const GROQ_API_KEY = process.env.GROQ_API_KEY_SENAT_DE_MADAGASCAR;
 export const GROQ_MODEL = 'openai/gpt-oss-20b';
-export const GROQ_MODEL_2 = 'openai/gpt-oss-120b';
-export const GROQ_MODEL_3 = 'qwen/qwen3-32b';
+export const GROQ_MODEL_2 = 'qwen/qwen3-32b';
+export const GROQ_MODEL_3 = 'mistral-saba-24b';
+export const MODEL = 'openai/gpt-oss-120b';
 export const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
 
 /*export const MISTRAL_API_KEY = process.env.MISTRAL_API_KEY;
