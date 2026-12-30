@@ -1,13 +1,15 @@
 export const GROQ_API_KEY = process.env.GROQ_API_KEY_SENAT_DE_MADAGASCAR;
 export const GROQ_MODEL = 'openai/gpt-oss-20b';
-export const MODEL = 'qwen-3.5-9b';
+export const GROQ_MODEL_2 = 'qwen-3.5-9b';
 export const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
 
 export const MISTRAL_API_KEY = process.env.MISTRAL_API_KEY;
 export const MISTRAL_MODEL = 'mistral-large-latest';
+export const MISTRAL_MODEL_2 = 'deepseek-v4.1-flash-1017';
+export const MISTRAL_MODEL_3 = "glm-5.3"
 export const MISTRAL_API_URL = 'https://api.mistral.ai/v1/chat/completions';
 
-export type AssistantId = 'assistant1' | 'assistant2';
+export type AssistantId = 'assistant1' | 'assistant2' | 'assistant3' | 'assistant4';
 
 export interface AssistantConfig {
     id: AssistantId;
@@ -32,8 +34,22 @@ export const ASSISTANTS: Record<AssistantId, AssistantConfig> = {
         model: MISTRAL_MODEL,
         apiUrl: MISTRAL_API_URL,
     },
+    assistant3: {
+        id: 'assistant3',
+        label: 'Assistant 3',
+        apiKey: MISTRAL_API_KEY,
+        model: MISTRAL_MODEL_2,
+        apiUrl: MISTRAL_API_URL,
+    },
+    assistant4: {
+        id: 'assistant4',
+        label: 'Assistant 4',
+        apiKey: MISTRAL_API_KEY,
+        model: MISTRAL_MODEL_3,
+        apiUrl: MISTRAL_API_URL,
+    },
 };
 
 export function isAssistantId(value: unknown): value is AssistantId {
-    return value === 'assistant1' || value === 'assistant2';
+    return value === 'assistant1' || value === 'assistant2' || value === 'assistant3' || value === 'assistant4';
 }
