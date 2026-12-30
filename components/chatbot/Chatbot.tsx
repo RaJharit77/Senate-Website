@@ -23,6 +23,9 @@ export default function Chatbot() {
     const [input, setInput] = useState('');
     const messagesEndRef = useRef<HTMLDivElement>(null);
 
+    const assistantIds = Object.keys(ASSISTANTS) as AssistantId[];
+    const activeAssistant = ASSISTANTS[assistantId];
+
     const scrollToBottom = () => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     };
@@ -111,8 +114,8 @@ export default function Chatbot() {
                         className="fixed bottom-20 right-4 left-4 sm:left-auto z-50 w-[calc(100%-2rem)] sm:w-96 max-h-[80vh] sm:max-h-125 bg-dark/95 backdrop-blur-xl rounded-2xl border border-white/20 shadow-2xl flex flex-col overflow-hidden font-poppins"
                     >
                         <div className="p-4 border-b border-white/10 flex items-center justify-between gap-2">
-                            <h3 className="font-semibold text-cyan-500">
-                                Assistant virtuel du Sénat de Madagascar
+                            <h3 className="font-semibold text-cyan-500 text-sm sm:text-base">
+                                Assistant virtuel du Sénat
                             </h3>
                             <div className="flex rounded-lg border border-white/20 overflow-hidden text-xs shrink-0">
                                 <button
@@ -140,28 +143,50 @@ export default function Chatbot() {
                             </div>
                         </div>
 
-                        <div className="px-4 py-2 border-b border-white/10 flex items-center gap-2 text-xs">
-                            <span className="text-gray-400">Assistant :</span>
-                            <div className="flex rounded-lg border border-white/20 overflow-hidden">
-                                {(Object.keys(ASSISTANTS) as AssistantId[]).map(
-                                    id => (
-                                        <button
-                                            key={id}
-                                            type="button"
-                                            onClick={() =>
-                                                handleAssistantChange(id)
-                                            }
-                                            aria-pressed={assistantId === id}
-                                            className={`px-2 py-1 transition ${assistantId === id
-                                                ? 'bg-primary text-white'
-                                                : 'bg-white/5 text-gray-100 hover:bg-white/10'
-                                                }`}
-                                        >
-                                            {ASSISTANTS[id].label}
-                                        </button>
-                                    )
-                                )}
+                        <div className="px-4 py-3 border-b border-white/10 space-y-2">
+                            <div className="flex items-center gap-2">
+                                <span className="text-xs text-gray-400 shrink-0">
+                                    Assistant
+                                </span>
+                                <div
+                                    className="flex flex-1 gap-1"
+                                    role="tablist"
+                                    aria-label="Choix de l'assistant"
+                                >
+                                    {assistantIds.map((id, idx) => {
+                                        const isActive = assistantId === id;
+                                        const assistant = ASSISTANTS[id];
+                                        return (
+                                            <button
+                                                key={id}
+                                                type="button"
+                                                role="tab"
+                                                aria-selected={isActive}
+                                                aria-label={`${assistant.label} — ${assistant.model}`}
+                                                title={`${assistant.label} — ${assistant.model}`}
+                                                onClick={() =>
+                                                    handleAssistantChange(id)
+                                                }
+                                                className={`flex-1 px-2 py-1 rounded-md text-xs font-medium transition ${isActive
+                                                    ? 'bg-primary text-white shadow-sm'
+                                                    : 'bg-white/5 text-gray-300 hover:bg-white/10'
+                                                    }`}
+                                            >
+                                                {idx + 1}
+                                            </button>
+                                        );
+                                    })}
+                                </div>
                             </div>
+                            <p className="text-[11px] text-gray-400 truncate">
+                                <span className="text-gray-300">
+                                    {activeAssistant.label}
+                                </span>
+                                <span className="mx-1">·</span>
+                                <span className="font-mono text-cyan-300/80">
+                                    {activeAssistant.model}
+                                </span>
+                            </p>
                         </div>
 
                         <div className="flex-1 overflow-y-auto p-4 space-y-3">
