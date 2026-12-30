@@ -1,9 +1,7 @@
 export const GROQ_API_KEY = process.env.GROQ_API_KEY_SENAT_DE_MADAGASCAR;
 export const GROQ_MODEL = 'openai/gpt-oss-20b';
-export const GROQ_MODEL_2 = 'llama-3.3-70b-versatile';
-export const GROQ_MODEL_3 = 'qwen-3.5-9b';
-//export const GROQ_MODEL_4 = 'openai/gpt-oss-120b';
-//export const GROQ_MODEL_5 = 'qwen/qwen3-32b';
+export const GROQ_MODEL_2 = 'openai/gpt-oss-120b';
+export const GROQ_MODEL_3 = 'qwen/qwen3-32b';
 export const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
 
 /*export const MISTRAL_API_KEY = process.env.MISTRAL_API_KEY;
@@ -17,6 +15,7 @@ export type AssistantId = 'assistant1' | 'assistant2' | 'assistant3';
 export interface AssistantConfig {
     id: AssistantId;
     label: string;
+    shortLabel: string;
     apiKey: string | undefined;
     model: string;
     apiUrl: string;
@@ -26,6 +25,7 @@ export const ASSISTANTS: Record<AssistantId, AssistantConfig> = {
     assistant1: {
         id: 'assistant1',
         label: 'Assistant 1',
+        shortLabel: 'GPT 20B',
         apiKey: GROQ_API_KEY,
         model: GROQ_MODEL,
         apiUrl: GROQ_API_URL,
@@ -33,6 +33,7 @@ export const ASSISTANTS: Record<AssistantId, AssistantConfig> = {
     assistant2: {
         id: 'assistant2',
         label: 'Assistant 2',
+        shortLabel: 'GPT 120B',
         apiKey: GROQ_API_KEY,
         model: GROQ_MODEL_2,
         apiUrl: GROQ_API_URL,
@@ -40,6 +41,7 @@ export const ASSISTANTS: Record<AssistantId, AssistantConfig> = {
     assistant3: {
         id: 'assistant3',
         label: 'Assistant 3',
+        shortLabel: 'Qwen',
         apiKey: GROQ_API_KEY,
         model: GROQ_MODEL_3,
         apiUrl: GROQ_API_URL,
@@ -48,7 +50,7 @@ export const ASSISTANTS: Record<AssistantId, AssistantConfig> = {
         id: 'assistant4',
         label: 'Assistant 4',
         apiKey: GROQ_API_KEY,
-        model: GROQ_MODEL_5,
+        model: GROQ_MODEL_4,
         apiUrl: GROQ_API_URL,
     },*/
 };

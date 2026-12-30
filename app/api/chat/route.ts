@@ -82,8 +82,7 @@ export async function POST(req: Request) {
         if (!response.ok) {
             const err = await response.text();
             console.error(
-                `${assistant.label} (${assistant.id}) API error`,
-                response.status,
+                `[${assistant.id}] ${assistant.model} → HTTP ${response.status} ${response.statusText}`,
                 err
             );
             const fallback =

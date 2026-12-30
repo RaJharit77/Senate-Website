@@ -153,7 +153,7 @@ export default function Chatbot() {
                                     role="tablist"
                                     aria-label="Choix de l'assistant"
                                 >
-                                    {assistantIds.map((id, idx) => {
+                                    {assistantIds.map(id => {
                                         const isActive = assistantId === id;
                                         const assistant = ASSISTANTS[id];
                                         return (
@@ -167,12 +167,12 @@ export default function Chatbot() {
                                                 onClick={() =>
                                                     handleAssistantChange(id)
                                                 }
-                                                className={`flex-1 px-2 py-1 rounded-md text-xs font-medium transition ${isActive
+                                                className={`flex-1 px-2 py-1 rounded-md text-xs font-medium transition truncate ${isActive
                                                     ? 'bg-primary text-white shadow-sm'
                                                     : 'bg-white/5 text-gray-300 hover:bg-white/10'
                                                     }`}
                                             >
-                                                {idx + 1}
+                                                {assistant.shortLabel}
                                             </button>
                                         );
                                     })}
