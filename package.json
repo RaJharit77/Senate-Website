@@ -118,7 +118,7 @@
     "shard": "1.1.0",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.18",
-    "typescript": "^6.0.3",
+    "typescript": "^7.1.2",
     "wait-on": "^9.5.1"
   },
   "packageManager": "pnpm@12.31.0"
