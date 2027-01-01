@@ -7,6 +7,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { EMERALD, NAV_BG, RED, WHITE } from "@/utils/colors";
 import { footerLinks } from "@/lib/navigations/footerLinks";
+import { currentYear } from '@/components/navigations/common/CurrentYear';
 import { useEffect, useState } from "react";
 import { release } from "@/lib/api";
 
@@ -138,7 +139,7 @@ export function Footer() {
             </div>
           </div>
           <p className="font-poppins text-[0.7rem] text-white/40 tracking-wider">
-            © 2026 Sénat / DSIC — République de Madagascar
+            © 2026 - {currentYear} Sénat / DSIC — République de Madagascar
           </p>
           {releaseTag && (
             <div className="flex justify-center mt-2">
